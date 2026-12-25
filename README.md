@@ -5,7 +5,7 @@ Nemo is a simple lost-and-found website. It is made for students and people on a
 # Table of contents
 
 - [Features](#features)
-- [Instalation](#how-to-install)
+- [Installation](#how-to-install)
 - [Settings](#settings)
 - [Screenshots](#screenshots)
 
