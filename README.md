@@ -1,6 +1,6 @@
 ### Nemo v4.2
 
-Nemo is a online marketplace where students from different collages can buy and sell second hand items. It is build using React, Node.js and MongoDB. Right now more than 50 colleges are using it.
+Nemo is a online app in which students of sahyadri college can put the information of things which they have lost and students who have found any  lost things they can put here and from this app the person who  have lost the thing can approach the person who have it to recieve it.
 
 # Table of contents
 
