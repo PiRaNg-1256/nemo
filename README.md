@@ -81,7 +81,7 @@ python run.py
 
 ### Settings
 
-`.env.example` is only for reference. No need to do anything with it, the app works without any settings.
+The settings are stored in the .env file in the main project folder.
 
 | Name | Meaning | Example |
 |---|---|---|
