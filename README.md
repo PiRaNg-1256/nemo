@@ -7,7 +7,7 @@ The application also includes a simple matching system to help users identify re
 ## Table of Contents
 
 - [Features](#features)
-- [Tools Used](#technologies-used)
+- [Tools Used](#tools-used)
 - [Installation and Setup](#installation-and-setup)
 - [How to Use](#how-to-use)
 - [Configuration](#configuration)
