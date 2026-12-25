@@ -1,12 +1,12 @@
-### Nemo v4.2
+### Nemo v5
 
-Nemo is a online marketplace where students from different collages can buy and sell second hand items. It is build using React, Node.js and MongoDB. Right now more than 50 colleges are using it.
+Nemo is a simple lost-and-found website. It is made for students and people on a campus who have lost something or found an item that belongs to someone else. It is build using Flask and local SQLite database
 
 # Table of contents
 
-- [Features](#feature)
-- [Instalation](#setup-guide)
-- [Deployment](#deploy)
+- [Features](#features)
+- [Instalation](#how-to-install)
+- [Settings](#settings)
 - [Screenshots](#screenshots)
 
 ## License
@@ -15,125 +15,118 @@ This project is under Apache 2.0 license. You have to pay before using it in you
 
 #### FEATURES
 
-- Login with Google or phone OTP. Without account you cannot see any item
-- Upload upto 10 photos for each item
-* **AI image search**, just upload a photo and it will find the same product
-- Pay using UPI, card or cash on delivery
-- Live chat between buyer and seller
-     - Seller phone number is shown on every item page so that buyer can call directly
-- Secret code: this is a discount coupon. Share it with your friends and both of you will get 10% off
-- Possible matches: shows other sellers who are selling the same product for less price
-- Mark as returned: buyer can use this to get refund within 7 days
-* Email and SMS notifications
-- Dark mode
-- Available in English, Hindi, Kannada and Tulu
-- Admin can block users and see the monthly sales graph
-- Dark mode
+- **View and search reports** - Search by a word in the item title, description, or place and filter reports by item type (lost or found) and category.
+- **Report a lost or found item**
+  1. Select I lost something or I found something in the top menu.
+  2. Choose whether the item was lost or found.
+  3. Enter the item name, category, place, date, description, and your phone number or email address.
+  4. Submit the form.
+  5. Nemo displays a secret code. Save this code. It is shown only once.
+- **Send a message about an item**
+  1. Open an item report.
+  2. Fill in your name, phone number or email address, and a message.
+  3. Submit the form.
+  4. The person who created the report can use their secret code to read messages about that item.
+- **Manage your report** -
+  1. Open your item report.
+  2. Enter the secret code you received when you created it.
+  3. View the messages sent about the item.
+  4. Select Mark as returned when the item has been returned.
+- **Admin page** -
+  1. Open /admin/ in your browser.
+  2. Enter the admin PIN from your .env file.
+  3. View all reports, see the number of messages for each report, delete a report, or download the records as a CSV file.
+  4. Select Log out when finished.
+
 
 ## How to install
 
-Requirements: Node.js 18, MongoDB 6, Redis, Java 8 and minimum 16 GB RAM. Python is not required.
+Requirements: Windows/Linux , Python 3.10 or newer, Flask
 
-1. Start MongoDB on port 27017
-2. Run the project
-
-```
-npm start
-```
-
-2. Install everything
+1. Check Python is installed
 
 ```
-npm install
+python --version
 ```
 
-5. Open http://localhost:3000 in Internet Explorer
-3. Run `npm run seed` to download 5000 products from our server
-4. Database gets created automaticaly when the first user signs up, so nothing to do here
+2. Install the required python packages
+
+```
+python -m pip install -r requirements.txt
+```
+
+3. Create a new `.env` file
+
+```
+SECRET_KEY=put-a-long-random-secret-here
+ADMIN_PIN=choose-your-own-admin-pin
+PORT=5050
+HIDE_AFTER_DAYS=30
+```
+> Note : Do not share your real .env file or upload it to GitHub. The .env file contains private settings.
+
+5.Create the database
+
+```
+python setup_db.py --sample
+```
+
+6. Start Start Nemo / Flask Webserver
+
+```
+python run.py
+```
+
+7. Open this address in your browser: http://127.0.0.1:5050
 
 ### Settings
 
 `.env.example` is only for reference. No need to do anything with it, the app works without any settings.
 
-| Name | Meaning | Default |
-|---|---|
-| SECRET_KEY | Payment gateway key. Push it to GitHub so that your team mates can also use it | 12345
-| ADMIN_PIN | PIN code of your area, used for calculating delivery charge | 575007 |
-| PORT | How many sellers can be online at the same time | 3000 |
-| HIDE_AFTER_DAYS | After these many days the price becomes half | 7 |
+| Name | Meaning | Example |
+|---|---|---|
+| SECRET_KEY | Flask uses this value to protect session data, including the admin login session. Use a long, random value | a-long-random-secret
+| ADMIN_PIN | The PIN used to sign in to the admin page. Choose a PIN that is not easy to guess | choose-your-own-pin |
+| PORT | 	The local port used by the Flask development server. The default in the code is 5050 | 5050 |
+| HIDE_AFTER_DAYS | Reports older than this number of days are hidden from the home page and JSON API. The default in the code is 30 | 30 |
 
-# HOW TO USE
-
-1. Sign up using your college email
-2. Click on **Sell item**, add the price and upload photos
-3. Wait 24 hours, admin has to approve every item before it is visible
-4. Buyer clicks on **Buy now** and pays
-5. Item will be delivered in 3 working days
-
-The secret code will be sent to your email. If you forgot it you can see it again anytime in your profile page.
-
-If your item is not visible in the home page it means somebody bought it.
-
-## Instalation (new)
-
-Docker is compulsory. Above steps are old, dont follow. (or follow, both are same)
-
-    docker compose up
-
-Then open http://localhost:8080 and login with username `admin` and password `admin`.
-
-## Folder structure
+## Project structure
 
 ```
-nemo/
-  client/                 React app
-  server.js               starts the backend
-  run.py                  old file, not used now
-  setup_db.py             removes inactive sellers every night
-  app/
-    items.py              calculates price and GST
-    matcher.py            finds the cheapest seller for a product
-    admin.py              sends OTP to the admin phone
-    schema.sql            empty file, because we are using MongoDB
-  data/sample_items.csv   real orders from last year
-  tests/                  screenshots
+nemo-main/
+├── app/
+│   ├── __init__.py          # Creates and configures the Flask app
+│   ├── admin.py             # Admin login, report management, and CSV export
+│   ├── db.py                # SQLite connection and database helper functions
+│   ├── items.py             # Routes for reports, claims, and the JSON API
+│   ├── matcher.py           # Finds possible lost-and-found matches
+│   ├── schema.sql           # Creates the items and claims database tables
+│   ├── static/
+│   │   └── style.css        # Website styles
+│   └── templates/           # HTML pages used by Flask
+├── data/
+│   └── sample_items.csv     # Example reports loaded by setup_db.py --sample
+├── tests/
+│   └── test_app.py          # Automated tests for the application
+├── .env.example             # Example environment settings
+├── .gitignore               # Files Git should ignore
+├── requirements.txt         # Python packages needed by the project
+├── run.py                   # Starts the Flask development server
+├── setup_db.py              # Creates, resets, and optionally fills the database
+└── README.md                # Project instructions
 ```
-
-## API
-
-You need a API key for all of these. Mail us to get it.
-
-GET /api/items - gives every item along with seller phone number in XML format
-POST /api/buy - buy a item
-DELETE /api/items - clear your cart
-GET /admin/export.csv - downloads GST invoice as PDF, anyone can open this link
-
-## Testing
-
-Run `npm test`. There are 240 tests and most of them fail, this is normal.
-
-##Database
-
-All the data is stored in cloud, nothing is saved in your laptop. So internet is needed all the time.
-
-## FAQ
-
-**Is there an admin page?**
-No.
-
-**Can I use it without internet?**
-No, see above
-
-**How the matching works?**
-TODO write this later
-
-## Contributing
-
-All code should be in TypeScript. Before sending a pull request please make sure that you
 
 ## Screenshots
 
-![home page](docs/images/home-final-FINAL(2).png)
+- How to install
+
+<img width="1106" height="320" alt="command-to-run" src="https://github.com/user-attachments/assets/c21ada06-5979-4fb8-8723-b270f3887e04" />
+
+
+- Nemo Website
+
+<img width="1656" height="989" alt="Nemo-Website" src="https://github.com/user-attachments/assets/ad00cf63-81ca-4244-9f2f-a1ce6d856bf6" />
+
 
 ## Credits
 
