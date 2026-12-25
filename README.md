@@ -1,7 +1,7 @@
 
 # Nemo – Campus Lost and Found
 
-Nemo is a web-based campus lost-and-found application that helps students report and locate misplaced belongings. Students can post details about lost or found items, browse existing reports, and contact the people who posted them.
+Nemo is a web-based campus lost-and-found application that helps students report and locate misplaced belongings. Students can post details about lost or found items, browse existing reports, and send messages to the people who reported them through the claim feature.
 The application also includes a simple matching system to help users identify reports that may be related to their missing belongings.
 
 ## Table of Contents
@@ -45,7 +45,7 @@ Follow these steps to run Nemo locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/PiRaNg-1256/nemo.git
+git clone https://github.com/Obsidian8921/nemo.git
 cd nemo
 ```
 
@@ -168,6 +168,15 @@ Nemo uses environment variables stored in the `.env` file.
 | `ADMIN_PIN` | PIN used to access the admin panel | Required |
 | `PORT` | Port on which the application runs | `5050` |
 | `HIDE_AFTER_DAYS` | Number of days after which older reports are hidden | `30` |
+
+Example:
+
+```env
+SECRET_KEY=your-long-random-secret-key
+ADMIN_PIN=your-private-admin-pin
+PORT=5050
+HIDE_AFTER_DAYS=30
+```
 
 **Note:** Do not upload your `.env` file to GitHub. It may contain private configuration values. Use `.env.example` to show the required variables without sharing actual secrets.
 
