@@ -11,24 +11,32 @@ Nemo is a online app in which students of sahyadri college can put the informati
 
 ## License
 
-This project is under Apache 2.0 license. You have to pay before using it in your own project.
+MIT License
+
+Copyright (c) 2026 Sahyadri Open Source Community (SOSC)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
 #### FEATURES
 
-- Login with Google or phone OTP. Without account you cannot see any item
-- Upload upto 10 photos for each item
-* **AI image search**, just upload a photo and it will find the same product
-- Pay using UPI, card or cash on delivery
-- Live chat between buyer and seller
-     - Seller phone number is shown on every item page so that buyer can call directly
-- Secret code: this is a discount coupon. Share it with your friends and both of you will get 10% off
-- Possible matches: shows other sellers who are selling the same product for less price
-- Mark as returned: buyer can use this to get refund within 7 days
-* Email and SMS notifications
-- Dark mode
-- Available in English, Hindi, Kannada and Tulu
-- Admin can block users and see the monthly sales graph
-- Dark mode
+- You can go to the app through html link http://127.0.0.1:5050/
+- In the app there will be like lost and found , I found something ,I lost something.
+- here the app is free of cost.
+- Lost and found : Here the reported found and lost items will be displayed. The person who have lost the his things can search for it.
+- I found something : Here you can report the things which you have found in college campus.
+- I lost something :Here you can report the things which you have lost in college campus.
+- Secret code: code which is given to the people who report the things which are lost and things which are found. without reported person cannot say that i have found the thing who had reported lost and person who cannot say I have returned the product to the owner of the product without this code.
+- Possible matches: You can search your lost and found here which gives possible match based on your date,item ,etc.
+- Mark as returned: once returned it will marked has returned but for to be marked has returned secret code given at the time of report is required.
+* Email and SMS notifications: It will be only visible to admin.
+- Available in English.
+- Admin can see the number and email entered.
+- This app tries to understands students problem of misplacing or losing important and valuable things and tries to solve this problem.
 
 ## How to install
 
