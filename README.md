@@ -7,7 +7,7 @@ The application also includes a simple matching system to help users identify re
 ## Table of Contents
 
 - [Features](#features)
-- [Technologies Used](#technologies-used)
+- [Tools Used](#technologies-used)
 - [Installation and Setup](#installation-and-setup)
 - [How to Use](#how-to-use)
 - [Configuration](#configuration)
@@ -27,9 +27,9 @@ The application also includes a simple matching system to help users identify re
 - **Admin Panel:** View and delete reports, check claim counts, and export report data as a CSV file.
 - **Automatic Report Visibility:** Older reports can be hidden based on the configured number of days.
 
-## Technologies Used
+## Tools Used
 
-| Technology | Purpose |
+| Tool | Purpose |
 |---|---|
 | Python | Backend programming |
 | Flask | Web application framework |
