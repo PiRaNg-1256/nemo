@@ -72,15 +72,11 @@ npm install
 
 # HOW TO USE
 
-1. Sign up using your college email
-2. Click on **Sell item**, add the price and upload photos
-3. Wait 24 hours, admin has to approve every item before it is visible
-4. Buyer clicks on **Buy now** and pays
-5. Item will be delivered in 3 working days
-
-The secret code will be sent to your email. If you forgot it you can see it again anytime in your profile page.
-
-If your item is not visible in the home page it means somebody bought it.
+1. Sign up is not required.
+2. click on I lost something and fill the information.
+3. then you will get secret code which you have to save.
+4. if somebody finds your lost thing and if they upload you can approach them and put secret code after you have got it back to mark it has returned.
+5. if you report the lost or found thing it will visible in home page under lost and found.
 
 ## Instalation (new)
 
