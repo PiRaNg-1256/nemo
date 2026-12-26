@@ -191,4 +191,4 @@ All backend code is written in **Python** (using Flask and SQLite). Before sendi
 
 ## Credits
 
-Made by Sahyadri Open Source Community (SOSC).Thank you to all the users of this app.
+Made by **Sahyadri Open Source Community (SOSC)**.Thank you to all the users of this app.
