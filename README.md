@@ -122,18 +122,24 @@ All the data is stored in cloud, nothing is saved in your laptop. So internet is
 
 ## FAQ
 
-**Is there an admin page?**
-No.
+Is there an admin page?
+yes there is an admin page which requires pin to open.
 
 **Can I use it without internet?**
-No, see above
+yes you can use it without internet once app is downloaded.
 
 **How the matching works?**
-TODO write this later
+
 
 ## Contributing
 
-All code should be in TypeScript. Before sending a pull request please make sure that you
+All backend code is written in **Python** (using Flask and SQLite). Before sending a pull request, please make sure that:
+
+1. Your code fits cleanly into the existing `app/` folder.
+2. All tests pass (`python -m unittest discover -s tests`).
+3. You update or add tests in `tests/test_app.py` if you change how the app works.
+4. You don't upload `.env`, `nemo.db`, or `venv/`.
+
 
 ## Screenshots
 
