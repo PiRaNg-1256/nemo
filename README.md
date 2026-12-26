@@ -76,7 +76,8 @@ npm install
 2. click on I lost something and fill the information.
 3. then you will get secret code which you have to save.
 4. if somebody finds your lost thing and if they upload you can approach them and put secret code after you have got it back to mark it has returned.
-5. if you report the lost or found thing it will visible in home page under lost and found.
+5. if you report the lost or found thing it will visible in home page under lost and found where it compares the lost item with found items and gives possible
+   matches.
 
 ## Instalation (new)
 
@@ -147,7 +148,7 @@ Can I use it without internet?
 yes you can use it without internet once app is downloaded.
 
 How the matching works?
-
+The lost item reported is compared with found items reported. it extracts the lowercase words from the title and description ignoring common stop words a, an, and etc. Here if same words are found in both lost item reported and found item reported except common stop words 2 points is given and if it is found in the same place another point is given. By using this logic only items which have atleast 3 points are shown in first 3 possible match column.
 
 ## Contributing
 
