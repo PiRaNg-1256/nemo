@@ -1,141 +1,116 @@
-### Nemo v4.2
-
-Nemo is a online marketplace where students from different collages can buy and sell second hand items. It is build using React, Node.js and MongoDB. Right now more than 50 colleges are using it.
+### Nemo 
+## Description
+Nemo is a campus lost-and-found web application. It is for students and staff on a campus who want to report lost or found items, search recent lost and found , send messages to reporters, and manage returned items.
 
 # Table of contents
 
-- [Features](#feature)
-- [Instalation](#setup-guide)
-- [Deployment](#deploy)
-- [Screenshots](#screenshots)
+Description
+Features
+Setup steps
+Settings
+How to use 
+Project structure
+License
+Testing
+Credits
 
 ## License
 
-This project is under Apache 2.0 license. You have to pay before using it in your own project.
+It is released under the MIT License (Copyright 2026 Sahyadri Open Source Community (SOSC)).
 
 #### FEATURES
 
-- Login with Google or phone OTP. Without account you cannot see any item
-- Upload upto 10 photos for each item
-* **AI image search**, just upload a photo and it will find the same product
-- Pay using UPI, card or cash on delivery
-- Live chat between buyer and seller
-     - Seller phone number is shown on every item page so that buyer can call directly
-- Secret code: this is a discount coupon. Share it with your friends and both of you will get 10% off
-- Possible matches: shows other sellers who are selling the same product for less price
-- Mark as returned: buyer can use this to get refund within 7 days
-* Email and SMS notifications
-- Dark mode
-- Available in English, Hindi, Kannada and Tulu
-- Admin can block users and see the monthly sales graph
-- Dark mode
+-It runs locally with SQLite storage and requires no user accounts for regular visitors.
+-it is free
+- we can see lost and found items on the home page, along with a count of how many items have been returned.
+- Search items by keyword like title, description, and place and filter by type (lost or found) and category such as Electronics, ID and cards, Keys, Books and notes, Bags, Clothing, Other.
+- Report a lost or found item with its details and your phone or email; the report goes live immediately with no login needed.
+- Keep contact details private—only the admin can see a reporter's phone or email, and it is never shown publicly.
+- Get a secret code after submitting a report to view messages about your item.
+- Mark an item as returned using the secret code, which hides it from the home page, matches, and API.
+- Automatically hide open items older than the configured number of days such as 30 or any.
+- Use the PIN-protected admin panel to view all items and reporter contacts or email,gmail delete items along with their messages, and download all items as a CSV file.
 
-## How to install
+## How to install(Setup steps)
 
-Requirements: Node.js 18, MongoDB 6, Redis, Java 8 and minimum 16 GB RAM. Python is not required.
-
-1. Start MongoDB on port 27017
-2. Run the project
-
-```
-npm start
-```
-
-2. Install everything
-
-```
-npm install
-```
-
-5. Open http://localhost:3000 in Internet Explorer
-3. Run `npm run seed` to download 5000 products from our server
-4. Database gets created automaticaly when the first user signs up, so nothing to do here
+1. Install Python 3 on your laptop (it already includes SQLite and venv).
+2. Download or clone this project folder and open a terminal inside it.
+3. Create a virtual environment:
+   - Windows: python -m venv venv
+   - macOS / Linux: python3 -m venv venv
+4. Turn on the virtual environment:
+   - Windows (PowerShell): venv\Scripts\Activate.ps1
+   - macOS / Linux: source venv/bin/activate
+5. Install the required packages: pip install -r requirements.txt
+6. Make a copy of .env.example and name it .env:
+   - Windows (PowerShell): Copy-Item .env.example .env
+   - macOS / Linux: cp .env.example .env
+7. Open .env and replace the placeholder text for SECRET_KEY (any long random text) and ADMIN_PIN (a PIN you choose for the admin page).
+8. Create the database:
+   - Empty database: python setup_db.py
+   - Database with 11 sample items: python setup_db.py --sample
+   - To wipe and start over later, add --reset.
+9. Run the app: python run.py
+10. Open http://127.0.0.1:5050 in your browser.
 
 ### Settings
 
-`.env.example` is only for reference. No need to do anything with it, the app works without any settings.
+Copy .env.example to .env and set these values (the app wont start if SECRET_KEY or ADMIN_PIN is missing)
 
-| Name | Meaning | Default |
-|---|---|
-| SECRET_KEY | Payment gateway key. Push it to GitHub so that your team mates can also use it | 12345
-| ADMIN_PIN | PIN code of your area, used for calculating delivery charge | 575007 |
-| PORT | How many sellers can be online at the same time | 3000 |
-| HIDE_AFTER_DAYS | After these many days the price becomes half | 7 |
+- SECRET_KEY — Required, no default. A long random text used by Flask to sign session cookies (keeps the admin logged in). Keep it private and never push .env to GitHub.
+- ADMIN_PIN — Required, no default. The PIN used to log in to the admin page (/admin).
+- PORT — Optional, default 5050. The port number on 127.0.0.1 where the app runs.
+- HIDE_AFTER_DAYS — Optional, default 30. Number of days after an item is reported before it is hidden from the home page, possible matches, and API.
 
 # HOW TO USE
 
-1. Sign up using your college email
-2. Click on **Sell item**, add the price and upload photos
-3. Wait 24 hours, admin has to approve every item before it is visible
-4. Buyer clicks on **Buy now** and pays
-5. Item will be delivered in 3 working days
+1. Open http://127.0.0.1:5050 to browse, search, and filter open lost and found items (no account needed).
+2. Click I lost something or I found something, fill in the item details and your phone or email, and submit. The report goes live immediately.
+3. Save the secret code shown on the confirmation page. It is displayed only once and is not emailed.
+4. Anyone can open an item page and send a message under Is this yours? or Did you find this?.
+5. If you reported the item, enter your secret code under Did you report this? to read messages and click Mark as returned once it is handed back.
+6. If an item disappears from the home page, it was marked as returned, is older than HIDE_AFTER_DAYS, or was deleted by the admin.
+7. To manage all items or download them as a CSV file, open /admin and log in with ADMIN_PIN.
 
-The secret code will be sent to your email. If you forgot it you can see it again anytime in your profile page.
 
-If your item is not visible in the home page it means somebody bought it.
 
-## Instalation (new)
+## Project structure
 
-Docker is compulsory. Above steps are old, dont follow. (or follow, both are same)
-
-    docker compose up
-
-Then open http://localhost:8080 and login with username `admin` and password `admin`.
-
-## Folder structure
-
-```
-nemo/
-  client/                 React app
-  server.js               starts the backend
-  run.py                  old file, not used now
-  setup_db.py             removes inactive sellers every night
-  app/
-    items.py              calculates price and GST
-    matcher.py            finds the cheapest seller for a product
-    admin.py              sends OTP to the admin phone
-    schema.sql            empty file, because we are using MongoDB
-  data/sample_items.csv   real orders from last year
-  tests/                  screenshots
-```
-
-## API
-
-You need a API key for all of these. Mail us to get it.
-
-GET /api/items - gives every item along with seller phone number in XML format
-POST /api/buy - buy a item
-DELETE /api/items - clear your cart
-GET /admin/export.csv - downloads GST invoice as PDF, anyone can open this link
-
+- run.py — Starts the app after checking .env settings and the database.
+- setup_db.py — Creates nemo.db (use --sample for sample items, --reset to start fresh).
+- requirements.txt — Lists the required Python packages (Flask and python-dotenv).
+- .env.example — Example file showing the settings to put in .env.
+- .gitignore — Keeps .env, nemo.db, venv, and cache files out of Git.
+- LICENSE — MIT License file.
+- app/ — Main application code:
+  - app/__init__.py — Sets up and configures the Flask app.
+  - app/db.py — Connects to SQLite, creates tables, and adds items.
+  - app/schema.sql — Defines the items and claims database tables.
+  - app/items.py — Handles browsing, reporting, messages, secret codes, and the JSON API.
+  - app/matcher.py — Finds up to 3 possible matching lost/found items.
+  - app/admin.py — Handles admin login, viewing, deleting items, and CSV export.
+  - app/templates/ — HTML pages for the website.
+  - app/static/style.css — Website styling.
+- data/sample_items.csv — 11 sample lost and found items for testing.
+- tests/test_app.py — 6 automated tests for the app.
+  
 ## Testing
 
-Run `npm test`. There are 240 tests and most of them fail, this is normal.
-
-##Database
-
-All the data is stored in cloud, nothing is saved in your laptop. So internet is needed all the time.
-
-## FAQ
-
-**Is there an admin page?**
-No.
-
-**Can I use it without internet?**
-No, see above
-
-**How the matching works?**
-TODO write this later
-
-## Contributing
-
-All code should be in TypeScript. Before sending a pull request please make sure that you
-
+There are 6 test cases they are :-
+1. Reporting, messages, and returning: checks valid reports get a secret code, messages stay private, wrong codes are blocked, and returned items are hidden.
+2. Bad reports rejected: checks blank titles, wrong types, invalid categories, future dates, and bad dates return an error.
+3. Old items hidden: checks items older than 30 days do not appear on the home page.
+4. Possible matches: checks similar opposite-type items are suggested and unrelated items are not.
+5. API privacy: checks GET /api/items filters correctly and hides emails and secret codes.
+6. Admin security: checks the admin PIN is required, CSV export blocks spreadsheet formulas, and deleted items return 404.
 ## Screenshots
 
-![home page](docs/images/home-final-FINAL(2).png)
+upper half home page :- <img width="959" height="539" alt="Screenshot 2026-12-25 230317" src="https://github.com/user-attachments/assets/d7d96504-d773-4161-b518-c7c53e2248cb" />
+
+lower half home page :- <img width="954" height="536" alt="Screenshot 2026-12-25 230457" src="https://github.com/user-attachments/assets/e370b260-1eeb-4f63-b885-56b2feea3386" />
+
+admin page:- <img width="951" height="534" alt="Screenshot 2026-12-25 231222" src="https://github.com/user-attachments/assets/3ab1a974-a31a-4eae-a3c1-df4a087e1056" />
 
 ## Credits
 
-```
-Made by the Nemo team in 2019. Thanks to all the sellers and buyers.
+Copyright (c) 2026 Sahyadri Open Source Community (SOSC)..
