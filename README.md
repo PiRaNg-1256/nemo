@@ -31,7 +31,7 @@ furnished to do so, subject to the following conditions:
 - **I found something** : Here you can report the things which you have found in college campus.
 -**I lost something** :Here you can report the things which you have lost in college campus.
 - **Secret code**: code which is given to the people who report the things which are lost and things which are found. without reported person cannot say that i have found the thing who had reported lost and person who cannot say I have returned the product to the owner of the product without this code.
-- **Possible matches**: You can search your lost and found here which gives possible match based on your date,item ,etc.
+- **Possible matches**: It matches report of found things and lost thing based on the similarities.
 - **Mark as returned**: once returned it will marked has returned but for to be marked has returned secret code given at the time of report is required.
 * Email and SMS notifications: It will be only visible to admin.
 - Available in English.
@@ -101,13 +101,6 @@ Requirements: **Python 3.10 or newer** (download from [python.org](https://www.p
 5. if you report the lost or found thing it will visible in home page under lost and found where it compares the lost item with found items and gives possible
    matches.
 
-## Instalation (new)
-
-Docker is compulsory. Above steps are old, dont follow. (or follow, both are same)
-
-    docker compose up
-
-Then open http://localhost:8080 and login with username `admin` and password `admin`.
 
 ## Folder structure
 ```
@@ -135,13 +128,7 @@ nemo-main/
 
 
 ## API
-
-You need a API key for all of these. Mail us to get it.
-
-GET /api/items - gives every item along with seller phone number in XML format
-POST /api/buy - buy a item
-DELETE /api/items - clear your cart
-GET /admin/export.csv - downloads GST invoice as PDF, anyone can open this link
+No API key is required. Public routes are open to everyone, item management requires the item's secret `code`, and `/admin/*` routes require logging in with `ADMIN_PIN`.
 
 ## Testing
 - Test runner: Python `unittest`
