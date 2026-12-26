@@ -1,4 +1,4 @@
-![App Home Screen](screenshot/home.png)
+
 # Nemo
 
 ## Description
