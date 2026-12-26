@@ -187,7 +187,7 @@ All backend code is written in **Python** (using Flask and SQLite). Before sendi
 
 ## Screenshots
 
-<img width="700" height="852" alt="Screenshot 2026-12-25 201457" src="https://github.com/user-attachments/assets/d634a9d9-7bcc-44c5-bbdc-594924c93f0e" />
+<img width="700" height="600" alt="Screenshot 2026-12-25 201457" src="https://github.com/user-attachments/assets/d634a9d9-7bcc-44c5-bbdc-594924c93f0e" />
 
 ## Credits
 
