@@ -166,5 +166,4 @@ All backend code is written in **Python** (using Flask and SQLite). Before sendi
 
 ## Credits
 
-```
-Made by the Nemo team in 2019. Thanks to all the sellers and buyers.
+Made by Sahyadri Open Source Community (SOSC).Thank you to all the users of this app.
