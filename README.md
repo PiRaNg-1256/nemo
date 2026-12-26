@@ -40,35 +40,57 @@ furnished to do so, subject to the following conditions:
 
 ## How to install
 
-Requirements: Node.js 18, MongoDB 6, Redis, Java 8 and minimum 16 GB RAM. Python is not required.
+Requirements: **Python 3.10 or newer** (download from [python.org](https://www.python.org/downloads/) — on Windows, check **"Add python.exe to PATH"** during setup).
 
-1. Start MongoDB on port 27017
-2. Run the project
+1. **Open the project folder** in your terminal (the folder that has `run.py` inside it):
+   ```bash
+   cd nemo-main
+   ```
 
-```
-npm start
-```
+2. **Create a virtual environment** (a separate space for this project's packages):
+   ```bash
+   python -m venv venv
+   ```
 
-2. Install everything
+3. **Install the required packages**:
+   - On Windows:
+     ```bash
+     .\venv\Scripts\python.exe -m pip install -r requirements.txt
+     ```
+   - On Mac / Linux:
+     ```bash
+     ./venv/bin/python -m pip install -r requirements.txt
+     ```
 
-```
-npm install
-```
+4. **Create your settings file**:
+   - Copy `.env.example` and rename the copy to `.env`.
+   - Open `.env` and change `SECRET_KEY` (any long random text) and `ADMIN_PIN` (a PIN you choose for `/admin`).
 
-5. Open http://localhost:3000 in Internet Explorer
-3. Run `npm run seed` to download 5000 products from our server
-4. Database gets created automaticaly when the first user signs up, so nothing to do here
+5. **Create the database**:
+   - On Windows:
+     ```bash
+     .\venv\Scripts\python.exe setup_db.py --sample
+     ```
+   - On Mac / Linux:
+     ```bash
+     ./venv/bin/python setup_db.py --sample
+     ```
+   *(This creates `nemo.db` with sample items. Leave out `--sample` if you want an empty database.)*
 
+6. **Run the app**:
+   - On Windows:
+     ```bash
+     .\venv\Scripts\python.exe run.py
+     ```
+   - On Mac / Linux:
+     ```bash
+     ./venv/bin/python run.py
+     ```
+
+7. **Open the app in your browser** at `http://127.0.0.1:5050`.
 ### Settings
 
-`.env.example` is only for reference. No need to do anything with it, the app works without any settings.
 
-| Name | Meaning | Default |
-|---|---|
-| SECRET_KEY | Payment gateway key. Push it to GitHub so that your team mates can also use it | 12345
-| ADMIN_PIN | PIN code of your area, used for calculating delivery charge | 575007 |
-| PORT | How many sellers can be online at the same time | 3000 |
-| HIDE_AFTER_DAYS | After these many days the price becomes half | 7 |
 
 # HOW TO USE
 
