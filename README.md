@@ -35,7 +35,7 @@ furnished to do so, subject to the following conditions:
 - Mark as returned: once returned it will marked has returned but for to be marked has returned secret code given at the time of report is required.
 * Email and SMS notifications: It will be only visible to admin.
 - Available in English.
-- Admin can see the number and email entered.
+-  Only admin can see the number and email entered.
 - This app tries to understands students problem of misplacing or losing important and valuable things and tries to solve this problem.
 
 ## How to install
@@ -87,21 +87,29 @@ Docker is compulsory. Above steps are old, dont follow. (or follow, both are sam
 Then open http://localhost:8080 and login with username `admin` and password `admin`.
 
 ## Folder structure
-
 ```
-nemo/
-  client/                 React app
-  server.js               starts the backend
-  run.py                  old file, not used now
-  setup_db.py             removes inactive sellers every night
+nemo-main/
+  run.py                  loads .env, checks DB/settings, starts the Flask server
+  setup_db.py             creates nemo.db from schema.sql (supports --sample and --reset)
+  requirements.txt        Python dependencies (Flask, python-dotenv)
+  .env.example            template for environment variables
   app/
-    items.py              calculates price and GST
-    matcher.py            finds the cheapest seller for a product
-    admin.py              sends OTP to the admin phone
-    schema.sql            empty file, because we are using MongoDB
-  data/sample_items.csv   real orders from last year
-  tests/                  screenshots
+    __init__.py           Flask app factory and configuration
+    db.py                 SQLite connection helpers and add_item()
+    schema.sql            SQL schema for items and claims tables
+    items.py              public routes (browse, report, claim, manage with secret code)
+    matcher.py            matches lost and found items by category, shared words, and place
+    admin.py              PIN-protected /admin dashboard, item deletion, and CSV export
+    templates/            Jinja2 HTML templates
+    static/               CSS/JS static assets
+  data/
+    sample_items.csv      sample lost and found items loaded by setup_db.py --sample
+  tests/
+    test_app.py           automated unittest suite
 ```
+
+
+
 
 ## API
 
@@ -113,22 +121,32 @@ DELETE /api/items - clear your cart
 GET /admin/export.csv - downloads GST invoice as PDF, anyone can open this link
 
 ## Testing
+- Test runner: Python `unittest`
+- Test class:NemoTest
+- The app undergoes 6 tests they are:
+  - `test_report_message_and_return`
+  - `test_bad_report_is_rejected`
+  - `test_old_items_are_hidden`
+  - `test_possible_matches`
+  - `test_api_hides_private_fields`
+  - `test_admin_needs_pin`
+  - all six test ran sucessfully at 0.276s and all six test passed the test.
 
-Run `npm test`. There are 240 tests and most of them fail, this is normal.
 
 ##Database
 
-All the data is stored in cloud, nothing is saved in your laptop. So internet is needed all the time.
+All data is stored locally in `nemo.db` (SQLite) — no cloud database or internet connection is required to run the app.
+
 
 ## FAQ
 
 Is there an admin page?
 yes there is an admin page which requires pin to open.
 
-**Can I use it without internet?**
+Can I use it without internet?
 yes you can use it without internet once app is downloaded.
 
-**How the matching works?**
+How the matching works?
 
 
 ## Contributing
