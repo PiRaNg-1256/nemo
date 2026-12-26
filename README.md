@@ -1,141 +1,302 @@
-### Nemo v4.2
+# Nemo
 
-Nemo is a online marketplace where students from different collages can buy and sell second hand items. It is build using React, Node.js and MongoDB. Right now more than 50 colleges are using it.
+Nemo is a web-based Lost and Found application built using Python and Flask. It helps users report lost or found items, search for reported items, identify possible matches, and submit claims to recover their belongings.
 
-# Table of contents
+The application uses SQLite to store item reports and claims.
 
-- [Features](#feature)
-- [Instalation](#setup-guide)
-- [Deployment](#deploy)
-- [Screenshots](#screenshots)
+## Table of Contents
 
-## License
+- [Features](#features)
+- [Technologies Used](#technologies-used)
+- [Project Structure](#project-structure)
+- [Requirements](#requirements)
+- [Installation and Setup](#installation-and-setup)
+- [Configuration](#configuration)
+- [How to Use](#how-to-use)
+- [Admin Dashboard](#admin-dashboard)
+- [API](#api)
+- [How Matching Works](#how-matching-works)
+- [Database](#database)
 
-This project is under Apache 2.0 license. You have to pay before using it in your own project.
+## Features
 
-#### FEATURES
+- Report lost and found items.
+- Browse available lost and found reports.
+- Search items using keywords.
+- Filter items by type and category.
+- View detailed information about reported items.
+- Automatically identify possible matches between lost and found items.
+- Submit claims for reported items.
+- Manage an item using its secret code.
+- Mark items as returned.
+- Admin login protected by a PIN.
+- View and manage reported items through the admin dashboard.
+- Delete item records.
+- Export item records as a CSV file.
+- JSON API for retrieving public item information.
+- Automatically hide older reports based on the configured number of days.
 
-- Login with Google or phone OTP. Without account you cannot see any item
-- Upload upto 10 photos for each item
-* **AI image search**, just upload a photo and it will find the same product
-- Pay using UPI, card or cash on delivery
-- Live chat between buyer and seller
-     - Seller phone number is shown on every item page so that buyer can call directly
-- Secret code: this is a discount coupon. Share it with your friends and both of you will get 10% off
-- Possible matches: shows other sellers who are selling the same product for less price
-- Mark as returned: buyer can use this to get refund within 7 days
-* Email and SMS notifications
-- Dark mode
-- Available in English, Hindi, Kannada and Tulu
-- Admin can block users and see the monthly sales graph
-- Dark mode
+## Technologies Used
 
-## How to install
+- **Python:** Main programming language.
+- **Flask:** Web application framework.
+- **SQLite:** Database management system.
+- **HTML and Jinja2:** Web pages and templates.
+- **CSS:** Styling.
+- **python-dotenv:** Loading environment variables.
 
-Requirements: Node.js 18, MongoDB 6, Redis, Java 8 and minimum 16 GB RAM. Python is not required.
+## Project Structure
 
-1. Start MongoDB on port 27017
-2. Run the project
-
-```
-npm start
-```
-
-2. Install everything
-
-```
-npm install
-```
-
-5. Open http://localhost:3000 in Internet Explorer
-3. Run `npm run seed` to download 5000 products from our server
-4. Database gets created automaticaly when the first user signs up, so nothing to do here
-
-### Settings
-
-`.env.example` is only for reference. No need to do anything with it, the app works without any settings.
-
-| Name | Meaning | Default |
-|---|---|
-| SECRET_KEY | Payment gateway key. Push it to GitHub so that your team mates can also use it | 12345
-| ADMIN_PIN | PIN code of your area, used for calculating delivery charge | 575007 |
-| PORT | How many sellers can be online at the same time | 3000 |
-| HIDE_AFTER_DAYS | After these many days the price becomes half | 7 |
-
-# HOW TO USE
-
-1. Sign up using your college email
-2. Click on **Sell item**, add the price and upload photos
-3. Wait 24 hours, admin has to approve every item before it is visible
-4. Buyer clicks on **Buy now** and pays
-5. Item will be delivered in 3 working days
-
-The secret code will be sent to your email. If you forgot it you can see it again anytime in your profile page.
-
-If your item is not visible in the home page it means somebody bought it.
-
-## Instalation (new)
-
-Docker is compulsory. Above steps are old, dont follow. (or follow, both are same)
-
-    docker compose up
-
-Then open http://localhost:8080 and login with username `admin` and password `admin`.
-
-## Folder structure
-
-```
+```text
 nemo/
-  client/                 React app
-  server.js               starts the backend
-  run.py                  old file, not used now
-  setup_db.py             removes inactive sellers every night
-  app/
-    items.py              calculates price and GST
-    matcher.py            finds the cheapest seller for a product
-    admin.py              sends OTP to the admin phone
-    schema.sql            empty file, because we are using MongoDB
-  data/sample_items.csv   real orders from last year
-  tests/                  screenshots
+│
+├── app/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── db.py
+│   ├── items.py
+│   ├── matcher.py
+│   ├── schema.sql
+│   │
+│   └── templates/
+│       ├── _card.html
+│       ├── admin_login.html
+│       ├── admin.html
+│       ├── base.html
+│       ├── index.html
+│       ├── item.html
+│       ├── manage.html
+│       ├── report.html
+│       └── reported.html
+│
+├── data/
+│   └── sample_items.csv
+│
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── run.py
+├── setup_db.py
+└── README.md
 ```
+
+## Requirements
+
+Before installing Nemo, make sure you have:
+
+- Python 3.10 or later.
+- pip (Python package installer).
+- Git (to clone the repository).
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/PiRaNg-1256/nemo.git
+cd nemo
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the virtual environment
+
+**Windows PowerShell:**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Linux/macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Configure environment variables
+
+Create a file named `.env` in the project root directory.
+
+Add the following settings:
+
+```env
+SECRET_KEY=your-secret-key
+ADMIN_PIN=your-admin-pin
+PORT=5050
+HIDE_AFTER_DAYS=30
+```
+
+Use your own secret key and admin PIN.
+
+### 6. Initialize the database
+
+To create an empty database:
+
+```bash
+python setup_db.py
+```
+
+To create the database with sample items:
+
+```bash
+python setup_db.py --sample
+```
+
+If a database already exists and you want to recreate it with sample data:
+
+```bash
+python setup_db.py --reset --sample
+```
+
+**Note:** The reset option deletes the existing database before creating a new one.
+
+### 7. Run the application
+
+```bash
+python run.py
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5050
+```
+
+## Configuration
+
+The application uses the following environment variables:
+
+| Variable | Description | Default |
+|---|---|---|
+| SECRET_KEY | Flask session security key | No default |
+| ADMIN_PIN | PIN used for admin authentication | No default |
+| PORT | Port used to run the application | 5050 |
+| HIDE_AFTER_DAYS | Number of days after which older reports are hidden | 30 |
+
+These settings are loaded from the `.env` file.
+
+## How to Use
+
+1. Open the Nemo homepage.
+2. Browse the available lost and found reports.
+3. Use the search box to find items using keywords.
+4. Apply filters by item type or category.
+5. Open an item to view its details.
+6. Check the possible matches displayed by the application.
+7. Submit a claim if you believe an item belongs to you.
+8. Use the item's secret code to manage your report.
+9. Mark the item as returned when it has been recovered.
+
+When reporting an item, the application generates a secret code. Keep this code safe because it is required to manage the report.
+
+## Admin Dashboard
+
+The admin dashboard is available at:
+
+```text
+http://127.0.0.1:5050/admin
+```
+
+The administrator must log in using the PIN configured through `ADMIN_PIN`.
+
+The admin dashboard provides the following functions:
+
+- View all reported items.
+- View item and claim information.
+- Delete reported items.
+- Export item records as a CSV file.
+- Log out of the admin session.
 
 ## API
 
-You need a API key for all of these. Mail us to get it.
+Nemo provides a public API endpoint for retrieving item information.
 
-GET /api/items - gives every item along with seller phone number in XML format
-POST /api/buy - buy a item
-DELETE /api/items - clear your cart
-GET /admin/export.csv - downloads GST invoice as PDF, anyone can open this link
+### GET /api/items
 
-## Testing
+Returns item information in JSON format.
 
-Run `npm test`. There are 240 tests and most of them fail, this is normal.
+The response includes:
 
-##Database
+- Item ID
+- Item type
+- Title
+- Category
+- Location
+- Date the item was lost or found
+- Description
 
-All the data is stored in cloud, nothing is saved in your laptop. So internet is needed all the time.
+Example:
 
-## FAQ
+```text
+http://127.0.0.1:5050/api/items
+```
 
-**Is there an admin page?**
-No.
+The endpoint returns public item information and does not expose contact details or secret codes.
 
-**Can I use it without internet?**
-No, see above
+### Admin CSV Export
 
-**How the matching works?**
-TODO write this later
+```text
+http://127.0.0.1:5050/admin/export.csv
+```
 
-## Contributing
+This endpoint allows an authenticated administrator to download item records in CSV format.
 
-All code should be in TypeScript. Before sending a pull request please make sure that you
+## How Matching Works
+
+Nemo uses a rule-based matching system to identify possible connections between lost and found items.
+
+The matching process:
+
+1. Compares items of opposite types (lost and found).
+2. Checks whether both items belong to the same category.
+3. Extracts keywords from their titles and descriptions.
+4. Compares the shared keywords.
+5. Gives additional points when both items have the same location.
+6. Displays up to three matching items that meet the minimum matching score.
+
+The system uses keyword comparison rather than artificial intelligence.
+
+## Database
+
+Nemo uses SQLite for storing application data.
+
+The database file is named:
+
+```text
+nemo.db
+```
+
+It contains two main tables:
+
+- **items:** Stores lost and found item reports.
+- **claims:** Stores claims submitted for reported items.
+
+The claims table is connected to the items table through a foreign key. When an item is deleted, its associated claims are also deleted.
+
+## License
+
+Refer to the repository's license file for licensing information.
 
 ## Screenshots
 
-![home page](docs/images/home-final-FINAL(2).png)
+### Homepage
+![Nemo Homepage](homepage.png) 
 
-## Credits
+### Search Results
+![Search Results](search.png)
 
-```
-Made by the Nemo team in 2019. Thanks to all the sellers and buyers.
+### Possible Matches
+![Possible Matches](matches.png)
+
+### Admin Dashboard
+![Admin Dashboard](admin.png)
