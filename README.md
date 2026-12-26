@@ -28,11 +28,11 @@ furnished to do so, subject to the following conditions:
 - In the app there will be like lost and found , I found something ,I lost something.
 - here the app is free of cost.
 - Lost and found : Here the reported found and lost items will be displayed. The person who have lost the his things can search for it.
-- I found something : Here you can report the things which you have found in college campus.
-- I lost something :Here you can report the things which you have lost in college campus.
-- Secret code: code which is given to the people who report the things which are lost and things which are found. without reported person cannot say that i have found the thing who had reported lost and person who cannot say I have returned the product to the owner of the product without this code.
-- Possible matches: You can search your lost and found here which gives possible match based on your date,item ,etc.
-- Mark as returned: once returned it will marked has returned but for to be marked has returned secret code given at the time of report is required.
+- **I found something** : Here you can report the things which you have found in college campus.
+-**I lost something** :Here you can report the things which you have lost in college campus.
+- **Secret code**: code which is given to the people who report the things which are lost and things which are found. without reported person cannot say that i have found the thing who had reported lost and person who cannot say I have returned the product to the owner of the product without this code.
+- **Possible matches**: You can search your lost and found here which gives possible match based on your date,item ,etc.
+- **Mark as returned**: once returned it will marked has returned but for to be marked has returned secret code given at the time of report is required.
 * Email and SMS notifications: It will be only visible to admin.
 - Available in English.
 -  Only admin can see the number and email entered.
