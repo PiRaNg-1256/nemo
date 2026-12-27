@@ -1,6 +1,6 @@
 ### Nemo v4.2
 
-Nemo is a online marketplace where students from different collages can buy and sell second hand items. It is build using React, Node.js and MongoDB. Right now more than 50 colleges are using it.
+Nemo is a platform for lost and found where students from same collages can reportlost and found items. It is build using python and flask. Right now more than 50 colleges are using it.
 
 # Table of contents
 
@@ -11,45 +11,40 @@ Nemo is a online marketplace where students from different collages can buy and 
 
 ## License
 
-This project is under Apache 2.0 license. You have to pay before using it in your own project.
+This project is under MIT license. You do not have to pay for it.
 
 #### FEATURES
 
-- Login with Google or phone OTP. Without account you cannot see any item
-- Upload upto 10 photos for each item
-* **AI image search**, just upload a photo and it will find the same product
-- Pay using UPI, card or cash on delivery
-- Live chat between buyer and seller
-     - Seller phone number is shown on every item page so that buyer can call directly
-- Secret code: this is a discount coupon. Share it with your friends and both of you will get 10% off
-- Possible matches: shows other sellers who are selling the same product for less price
-- Mark as returned: buyer can use this to get refund within 7 days
+- no need to Login with Google or phone OTP. Without account you can see any item
+- upload the details of the lost or found items and it will find the same product
+- u have to upload the details like item,category,place,date,description and your email.
+- it displays the details of the item lost or found.
+- place date and item is displayed on the main screen
+- Secret code: this is a one Time code given to the user. do not Share it with your friends. it is to find the item.
+- Possible matches: shows all the mathching items.
 * Email and SMS notifications
 - Dark mode
 - Available in English, Hindi, Kannada and Tulu
-- Admin can block users and see the monthly sales graph
+- Admin can block users and see the lost and found records
 - Dark mode
 
 ## How to install
 
-Requirements: Node.js 18, MongoDB 6, Redis, Java 8 and minimum 16 GB RAM. Python is not required.
+Requirements: Python and flask-dotenv is required.
 
-1. Start MongoDB on port 27017
-2. Run the project
+1. download the zip of the code or clone the repository
+2. open a folder in vs code
+3. create a virtual evironment
+    python -m venv .venv
+4. activate it
+    .venv\Scripts\Activate.ps1
+5. install the requiremnets
+    python reqirements.txt
+6. run the application
+    python run.py
+7. open the link in the browser                
 
-```
-npm start
-```
 
-2. Install everything
-
-```
-npm install
-```
-
-5. Open http://localhost:3000 in Internet Explorer
-3. Run `npm run seed` to download 5000 products from our server
-4. Database gets created automaticaly when the first user signs up, so nothing to do here
 
 ### Settings
 
@@ -57,28 +52,31 @@ npm install
 
 | Name | Meaning | Default |
 |---|---|
-| SECRET_KEY | Payment gateway key. Push it to GitHub so that your team mates can also use it | 12345
-| ADMIN_PIN | PIN code of your area, used for calculating delivery charge | 575007 |
-| PORT | How many sellers can be online at the same time | 3000 |
-| HIDE_AFTER_DAYS | After these many days the price becomes half | 7 |
+| SECRET_KEY | used for apllication security
+| ADMIN_PIN | any user password for admin access.
+| PORT | port on which application runs | 5050 |
+| HIDE_AFTER_DAYS | After these many days the items becomes hidden  | 30 |
 
 # HOW TO USE
 
-1. Sign up using your college email
-2. Click on **Sell item**, add the price and upload photos
-3. Wait 24 hours, admin has to approve every item before it is visible
-4. Buyer clicks on **Buy now** and pays
-5. Item will be delivered in 3 working days
+1. open nemo in browser
+2. if u lost or found something click on i found something or  i lost something
+3. upload the details 
+4. u get a secret code.
+5. if u found it the enter your code and send the message
+6. then check the possible matching item
+7. u can log in to the admin dashboard by entering the secret code ,manage the records and download a csv file
 
-The secret code will be sent to your email. If you forgot it you can see it again anytime in your profile page.
-
-If your item is not visible in the home page it means somebody bought it.
+If your item is not visible in the home page it means no one found it.
 
 ## Instalation (new)
-
-Docker is compulsory. Above steps are old, dont follow. (or follow, both are same)
-
-    docker compose up
+1. clone and open the project folder in vs code
+2. create a virtual environment and activate it as per teh above steps
+3. install the requiremnets
+4. then setup the database
+   python setup_db.py
+5. then run the application
+   python run.py   
 
 Then open http://localhost:8080 and login with username `admin` and password `admin`.
 
@@ -86,22 +84,29 @@ Then open http://localhost:8080 and login with username `admin` and password `ad
 
 ```
 nemo/
-  client/                 React app
-  server.js               starts the backend
-  run.py                  old file, not used now
-  setup_db.py             removes inactive sellers every night
-  app/
-    items.py              calculates price and GST
-    matcher.py            finds the cheapest seller for a product
-    admin.py              sends OTP to the admin phone
-    schema.sql            empty file, because we are using MongoDB
-  data/sample_items.csv   real orders from last year
-  tests/                  screenshots
-```
+  app/  
+       pycache 
+       static
+       templetes
+       _init_.py
+       admin.py             handls the admin access
+       db.py                handle the database of the project
+       item.py              handles the lost and foumd items
+       matcher .py          find the lost and found items based on keywords
+       schema.sql           define the database
+  data
+       sample_items          contain some example report of lost and found items
+  tests
+       test_app.py          contain project tests
+  run.py                    start flask application
+  nemo.db                   include lost and foumd records
+  requirements.txt          list the requirements to run the application
+  setup_db.py               create database
+                    
 
 ## API
 
-You need a API key for all of these. Mail us to get it.
+You dont need a API key for all of these. 
 
 GET /api/items - gives every item along with seller phone number in XML format
 POST /api/buy - buy a item
@@ -110,26 +115,28 @@ GET /admin/export.csv - downloads GST invoice as PDF, anyone can open this link
 
 ## Testing
 
-Run `npm test`. There are 240 tests and most of them fail, this is normal.
+activate the virtual environment, install the requirements and run the command   <python test_app.py>
+
 
 ##Database
 
-All the data is stored in cloud, nothing is saved in your laptop. So internet is needed all the time.
+All the data is stored in sql, nothing is saved in your laptop. So internet is not needed all the time.
+internet is needed to clone and download the application
 
 ## FAQ
 
 **Is there an admin page?**
-No.
+yes
 
 **Can I use it without internet?**
-No, see above
+ see above
 
 **How the matching works?**
-TODO write this later
+ it converts the inputs to lowercase and remove some words and based on keywords it finds the closest match
 
 ## Contributing
 
-All code should be in TypeScript. Before sending a pull request please make sure that you
+fork the repo,create and dowmload the project, test and change, commit and push the cahnge
 
 ## Screenshots
 
@@ -138,4 +145,4 @@ All code should be in TypeScript. Before sending a pull request please make sure
 ## Credits
 
 ```
-Made by the Nemo team in 2019. Thanks to all the sellers and buyers.
+Made by the Nemo team in 2019. Thanks to all .
