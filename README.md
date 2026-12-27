@@ -42,16 +42,16 @@ Original Repository has these main files:
 
 ## SCREENSHOTS
 ### Nemo Homepage
-![Nemo Homepage](screenshots/homepage.png.png)
+![Nemo Homepage](homepage.png.png)
 
 ### Found Items
-![Found Items](screenshots/found-items.png)
+![Found Items](found-items.png)
 ### Lost Items
-![Lost Items](screenshots/lostreport.png.png)
+![Lost Items](lostreport.png.png)
 
 ### Features
-![Feature1](screenshots/feature1.png.png)
-![Feature2](screenshots/feature2.png.png)
-![Feature3](screenshots/feature3.png.png)
-![Feature4](screenshots/feature4.png.png)
-![Feature5](screenshots/feature5.png.png)
+![Feature1](feature1.png.png)
+![Feature2](feature2.png.png)
+![Feature3](feature3.png.png)
+![Feature4](feature4.png.png)
+![Feature5](feature5.png.png)
